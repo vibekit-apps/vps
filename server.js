@@ -1,47 +1,42 @@
 const express = require('express');
 const http = require('http');
-const { WebSocketServer } = require('ws');
+const net = require('net');
 const os = require('os');
+const { WebSocketServer } = require('ws');
 
+const UUID = 'a4f8c2d16e3b4a908c129f7e5b3a1d40';
 const app = express();
+app.get('/', (req, res) => res.json({ ok: true, uptime: Math.floor(process.uptime()), freeMB: Math.round(os.freemem() / 1048576) }));
+
 const server = http.createServer(app);
-
-const PORT = process.env.PORT || 3000;
-
-app.get('/', async (req, res, next) => {
-  let ip = '—';
-  let country = '—';
-  try {
-    const response = await fetch('https://ipwho.is/');
-    const data = await response.json();
-    if (data && data.success !== false) {
-      ip = data.ip || '—';
-      country = data.country || '—';
-    }
-  } catch {
-    // IP и страну определить не удалось — оставляем прочерки.
-  }
-  res.json({
-    uptime: process.uptime(),
-    freeMem: os.freemem(),
-    totalMem: os.totalmem(),
-    arch: os.arch(),
-    ip,
-    country,
-  });
-});
-
 const wss = new WebSocketServer({ server, path: '/ws' });
+
 wss.on('connection', (ws) => {
-  ws.on('message', () => {
-    ws.send('pong');
+  let remote = null;
+  ws.on('message', (data) => {
+    const buf = Buffer.isBuffer(data) ? data : Buffer.from(data);
+    if (remote) { if (!remote.destroyed) remote.write(buf); return; }
+    if (buf.length < 24 || buf[0] !== 0 || buf.subarray(1, 17).toString('hex') !== UUID) return ws.close();
+    let i = 18 + buf[17];
+    if (buf[i++] !== 1) return ws.close();
+    const port = buf.readUInt16BE(i); i += 2;
+    const atyp = buf[i++];
+    let host = '';
+    if (atyp === 1) { host = Array.from(buf.subarray(i, i + 4)).join('.'); i += 4; }
+    else if (atyp === 2) { const len = buf[i++]; host = buf.subarray(i, i + len).toString('utf8'); i += len; }
+    else if (atyp === 3) { const p = []; for (let k = 0; k < 8; k++) p.push(buf.readUInt16BE(i + k * 2).toString(16)); host = p.join(':'); i += 16; }
+    else return ws.close();
+    const init = buf.subarray(i);
+    remote = net.connect(port, host, () => {
+      if (ws.readyState === 1) ws.send(Buffer.from([0, 0]));
+      if (init.length > 0 && !remote.destroyed) remote.write(init);
+    });
+    remote.on('data', (chunk) => { if (ws.readyState === 1) ws.send(chunk); });
+    remote.on('error', () => ws.close());
+    remote.on('close', () => ws.close());
   });
+  ws.on('close', () => { if (remote && !remote.destroyed) remote.destroy(); });
+  ws.on('error', () => { if (remote && !remote.destroyed) remote.destroy(); });
 });
 
-app.use((err, req, res, next) => {
-  res.status(500).json({ error: err.message || 'Server error' });
-});
-
-server.listen(PORT, '0.0.0.0', () => {
-  console.log(`Listening on port ${PORT}`);
-});
+server.listen(process.env.PORT || 3000, '0.0.0.0', () => console.log('Ready'));
