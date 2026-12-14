@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your app</title>
+<link rel="icon" href="/.vibekit/pwa/app-icon">
+<link rel="apple-touch-icon" href="https://vibekit.bot/public/apple-touch-icon.png">
+<link rel="preload" href="/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/vendor/pico.min.css">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="container">
+  <nav class="top">
+    <ul><li><a href="#top" class="brand"><span class="brand-mark" aria-hidden="true"></span><span class="brand-name">Your app</span></a></li></ul>
+    <ul>
+      <li><a href="#features">Features</a></li>
+      <li data-gallery hidden><a href="#gallery">Gallery</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#contact-section" role="button" class="secondary">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- Placeholder content from the starter. Replace it with the real app. -->
+<main class="container" id="top">
+  <section class="hero">
+    <p class="eyebrow">Sample page</p>
+    <h1 id="app-name">Your app</h1>
+    <p class="lead">This is your starter. Tell your AI agent what to build in the chat, and this page becomes it.</p>
+    <div class="actions">
+      <a role="button" id="open-chat" href="https://app.vibekit.bot">Open chat</a>
+      <a role="button" class="secondary" href="#contact-section">Send a message</a>
+    </div>
+  </section>
+
+  <section id="features">
+    <h2>What you get</h2>
+    <p class="sub">Sample cards. Rename them, swap the icons, or delete the section.</p>
+    <div class="cards">
+      <article>
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+        <h3>Chat to customize</h3>
+        <p>Describe what you want. Your agent edits the code and redeploys automatically.</p>
+      </article>
+      <article>
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+        <h3>Iterate fast</h3>
+        <p>Every change you ask for ships in seconds, with full source on GitHub.</p>
+      </article>
+      <article>
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg></div>
+        <h3>Yours to keep</h3>
+        <p>The code is yours. Connect a custom domain or fork it whenever you like.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="gallery" data-gallery hidden>
+    <h2>Gallery</h2>
+    <p class="sub">Sample section. Visitors see it once there is a photo; only the owner can add or remove one.</p>
+    <form id="photo-add" hidden>
+      <label>Photo <input name="photo" type="file" accept="image/*" required></label>
+      <label>Caption (optional) <input name="caption" maxlength="140"></label>
+      <button type="submit">Add photo</button>
+      <p id="photo-status" role="status" aria-live="polite"></p>
+    </form>
+    <div class="gallery" id="photos"></div>
+  </section>
+
+  <section id="pricing">
+    <h2>Pricing</h2>
+    <p class="sub">Sample plans and prices. Put in the real ones; to take payments, ask your agent to connect Stripe.</p>
+    <div class="cards">
+      <article class="plan">
+        <h3>Starter</h3>
+        <div class="price">$0 <small>/ month</small></div>
+        <ul><li>Everything to try it out</li><li>One project</li></ul>
+        <a role="button" class="secondary" href="#contact-section">Get started</a>
+      </article>
+      <article class="plan featured">
+        <span class="tag">Popular</span>
+        <h3>Pro</h3>
+        <div class="price">$19 <small>/ month</small></div>
+        <ul><li>Everything in Starter</li><li>Unlimited projects</li><li>Priority replies</li></ul>
+        <a role="button" href="#contact-section">Choose Pro</a>
+      </article>
+      <article class="plan">
+        <h3>Team</h3>
+        <div class="price">$49 <small>/ month</small></div>
+        <ul><li>Everything in Pro</li><li>Five seats</li></ul>
+        <a role="button" class="secondary" href="#contact-section">Talk to us</a>
+      </article>
+    </div>
+  </section>
+
+  <section id="contact-section">
+    <h2>Contact or book</h2>
+    <p class="sub">Sample form. What visitors send lands in a list only you can read: sign in as the owner at the bottom of the page.</p>
+    <form id="contact" method="post" action="/api/contact">
+      <label>Your name <input name="name" autocomplete="name" maxlength="80" required></label>
+      <label>Email <input name="email" type="email" autocomplete="email" maxlength="120" required></label>
+      <label>Preferred day or time (optional) <input name="when" maxlength="60" placeholder="Tuesday afternoon"></label>
+      <label>Message <textarea name="message" rows="4" maxlength="2000" required></textarea></label>
+      <div class="hp" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <button type="submit">Send</button>
+      <p id="contact-status" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <section id="inbox-section" hidden>
+    <h2>Messages</h2>
+    <p class="sub">Only you can see these.</p>
+    <div id="inbox"></div>
+  </section>
+</main>
+
+<footer class="container site">
+  <span>Built with VibeKit</span>
+  <span><a href="/api/owner/start" id="owner-link">Owner sign-in</a> · <a href="https://vibekit.bot">vibekit.bot</a></span>
+</footer>
+
+<script src="/shrink-photo.js"></script>
+<script src="/app.js"></script>
+<script src="/vk-features.js"></script>
+</body>
+</html>
