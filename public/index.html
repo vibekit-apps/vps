@@ -1,128 +1,24 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="ru" data-theme="dark">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Your app</title>
-<link rel="icon" href="/.vibekit/pwa/app-icon">
-<link rel="apple-touch-icon" href="https://vibekit.bot/public/apple-touch-icon.png">
-<link rel="preload" href="/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/vendor/pico.min.css">
-<link rel="stylesheet" href="/styles.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Мой проект бот</title><link rel="icon" href="/.vibekit/pwa/app-icon"><link rel="stylesheet" href="/vendor/pico.min.css"><link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-<header class="container">
-  <nav class="top">
-    <ul><li><a href="#top" class="brand"><span class="brand-mark" aria-hidden="true"></span><span class="brand-name">Your app</span></a></li></ul>
-    <ul>
-      <li><a href="#features">Features</a></li>
-      <li data-gallery hidden><a href="#gallery">Gallery</a></li>
-      <li><a href="#pricing">Pricing</a></li>
-      <li><a href="#contact-section" role="button" class="secondary">Contact</a></li>
-    </ul>
-  </nav>
-</header>
-
-<!-- Placeholder content from the starter. Replace it with the real app. -->
-<main class="container" id="top">
-  <section class="hero">
-    <p class="eyebrow">Sample page</p>
-    <h1 id="app-name">Your app</h1>
-    <p class="lead">This is your starter. Tell your AI agent what to build in the chat, and this page becomes it.</p>
-    <div class="actions">
-      <a role="button" id="open-chat" href="https://app.vibekit.bot">Open chat</a>
-      <a role="button" class="secondary" href="#contact-section">Send a message</a>
-    </div>
-  </section>
-
-  <section id="features">
-    <h2>What you get</h2>
-    <p class="sub">Sample cards. Rename them, swap the icons, or delete the section.</p>
-    <div class="cards">
-      <article>
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
-        <h3>Chat to customize</h3>
-        <p>Describe what you want. Your agent edits the code and redeploys automatically.</p>
-      </article>
-      <article>
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
-        <h3>Iterate fast</h3>
-        <p>Every change you ask for ships in seconds, with full source on GitHub.</p>
-      </article>
-      <article>
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg></div>
-        <h3>Yours to keep</h3>
-        <p>The code is yours. Connect a custom domain or fork it whenever you like.</p>
-      </article>
-    </div>
-  </section>
-
-  <section id="gallery" data-gallery hidden>
-    <h2>Gallery</h2>
-    <p class="sub">Sample section. Visitors see it once there is a photo; only the owner can add or remove one.</p>
-    <form id="photo-add" hidden>
-      <label>Photo <input name="photo" type="file" accept="image/*" required></label>
-      <label>Caption (optional) <input name="caption" maxlength="140"></label>
-      <button type="submit">Add photo</button>
-      <p id="photo-status" role="status" aria-live="polite"></p>
-    </form>
-    <div class="gallery" id="photos"></div>
-  </section>
-
-  <section id="pricing">
-    <h2>Pricing</h2>
-    <p class="sub">Sample plans and prices. Put in the real ones; to take payments, ask your agent to connect Stripe.</p>
-    <div class="cards">
-      <article class="plan">
-        <h3>Starter</h3>
-        <div class="price">$0 <small>/ month</small></div>
-        <ul><li>Everything to try it out</li><li>One project</li></ul>
-        <a role="button" class="secondary" href="#contact-section">Get started</a>
-      </article>
-      <article class="plan featured">
-        <span class="tag">Popular</span>
-        <h3>Pro</h3>
-        <div class="price">$19 <small>/ month</small></div>
-        <ul><li>Everything in Starter</li><li>Unlimited projects</li><li>Priority replies</li></ul>
-        <a role="button" href="#contact-section">Choose Pro</a>
-      </article>
-      <article class="plan">
-        <h3>Team</h3>
-        <div class="price">$49 <small>/ month</small></div>
-        <ul><li>Everything in Pro</li><li>Five seats</li></ul>
-        <a role="button" class="secondary" href="#contact-section">Talk to us</a>
-      </article>
-    </div>
-  </section>
-
-  <section id="contact-section">
-    <h2>Contact or book</h2>
-    <p class="sub">Sample form. What visitors send lands in a list only you can read: sign in as the owner at the bottom of the page.</p>
-    <form id="contact" method="post" action="/api/contact">
-      <label>Your name <input name="name" autocomplete="name" maxlength="80" required></label>
-      <label>Email <input name="email" type="email" autocomplete="email" maxlength="120" required></label>
-      <label>Preferred day or time (optional) <input name="when" maxlength="60" placeholder="Tuesday afternoon"></label>
-      <label>Message <textarea name="message" rows="4" maxlength="2000" required></textarea></label>
-      <div class="hp" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></div>
-      <button type="submit">Send</button>
-      <p id="contact-status" role="status" aria-live="polite"></p>
-    </form>
-  </section>
-
-  <section id="inbox-section" hidden>
-    <h2>Messages</h2>
-    <p class="sub">Only you can see these.</p>
-    <div id="inbox"></div>
-  </section>
-</main>
-
-<footer class="container site">
-  <span>Built with VibeKit</span>
-  <span><a href="/api/owner/start" id="owner-link">Owner sign-in</a> · <a href="https://vibekit.bot">vibekit.bot</a></span>
-</footer>
-
-<script src="/shrink-photo.js"></script>
-<script src="/app.js"></script>
-<script src="/vk-features.js"></script>
-</body>
-</html>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol><symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/><circle cx="12" cy="12" r="8"/></symbol><symbol id="i-message" viewBox="0 0 24 24"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"/><path d="M8 9h8M8 13h6"/></symbol><symbol id="i-command" viewBox="0 0 24 24"><path d="M8 9V6a3 3 0 1 0-3 3h14a3 3 0 1 0-3-3v12a3 3 0 1 0 3-3H5a3 3 0 1 0 3 3z"/></symbol><symbol id="i-status" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></symbol></svg>
+<header class="container topbar"><a class="brand" href="#overview"><span class="brand-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="13" rx="4"/><path d="M12 3v4M8 13h.01M16 13h.01M9 17h6"/></svg></span><span>Мой проект <b>бот</b><small>Личное пространство</small></span></a><span class="private-label">ЛИЧНЫЙ КАБИНЕТ</span></header>
+<main class="container layout">
+<aside><p class="nav-caption">РАБОЧЕЕ ПРОСТРАНСТВО</p><nav class="side-nav" aria-label="Разделы"><a class="nav-link active" href="#overview" data-page="overview"><span><svg><use href="#i-grid"/></svg></span> Обзор</a><a class="nav-link" href="#settings" data-page="settings"><span><svg><use href="#i-settings"/></svg></span> Настройки бота</a><a class="nav-link" href="#logs" data-page="logs"><span><svg><use href="#i-message"/></svg></span> Журнал сообщений</a><a class="nav-link" href="#commands" data-page="commands"><span><svg><use href="#i-command"/></svg></span> Команды</a></nav><div class="side-note"><span class="dot"></span><div><strong>Личный бот</strong><small>Управление в одном месте</small></div></div></aside>
+<div class="content">
+<div id="notice" role="status" aria-live="polite"></div>
+<section id="locked" hidden><p class="overline">ВАШЕ ПРОСТРАНСТВО</p><h1>Ваш бот, под контролем.</h1><p class="muted">Войдите как владелец, чтобы настроить бота и просмотреть историю сообщений.</p><a class="primary-link" href="/api/owner/start" role="button" id="login">Войти как владелец</a></section>
+<div id="workspace" hidden>
+<section class="page" id="overview"><div class="heading"><div><p class="overline">ПАНЕЛЬ УПРАВЛЕНИЯ <span>/</span> ОБЗОР</p><h1>Обзор</h1><p class="muted">Всё важное о вашем боте в одном месте.</p></div><span class="status-pill"><span class="dot"></span><span id="status-text">—</span></span></div>
+<div class="stats"><article><div class="stat-icon"><svg><use href="#i-status"/></svg></div><p>Статус бота</p><strong id="stat-status">—</strong><small>Работа в приложении</small></article><article><div class="stat-icon"><svg><use href="#i-message"/></svg></div><p>Сообщений</p><strong id="stat-messages">0</strong><small>В журнале</small></article><article><div class="stat-icon"><svg><use href="#i-command"/></svg></div><p>Команд</p><strong id="stat-commands">0</strong><small>Настроено вами</small></article></div>
+<div class="dashboard-grid"><article class="panel"><div class="panel-head"><div><h2>Проверить бота</h2><p>Отправьте сообщение прямо здесь.</p></div><span class="panel-icon"><svg><use href="#i-arrow"/></svg></span></div><div id="chat-preview" class="chat-preview"><div class="chat-empty">Напишите сообщение, чтобы начать диалог.</div></div><form id="chat-form" class="chat-form"><label class="sr-only" for="chat-input">Сообщение</label><input id="chat-input" maxlength="2000" placeholder="Напишите сообщение…" required><button type="submit">Отправить</button></form><p class="fine">Ответы создаются с помощью ИИ. Команды с точным совпадением отвечают вашим текстом.</p></article><article class="panel activity"><div class="panel-head"><div><h2>Последняя активность</h2><p>Недавние сообщения бота</p></div></div><div id="recent"></div><a href="#logs" class="text-link">Открыть журнал <span>→</span></a></article></div><p class="integration-note">Бот работает в этом приложении. Мессенджеры пока не подключены.</p></section>
+<section class="page" id="settings" hidden><p class="overline">ПАНЕЛЬ УПРАВЛЕНИЯ <span>/</span> НАСТРОЙКИ</p><h1>Настройки бота</h1><p class="muted">Управляйте поведением и правилами ответа.</p><article class="panel form-panel"><form id="settings-form"><label class="switch-row"><span><strong>Бот включён</strong><small>Разрешить отвечать на сообщения в приложении</small></span><input id="enabled" type="checkbox" role="switch"></label><label for="instructions">Правила ответа <small>Опишите, как бот должен общаться и что учитывать.</small></label><textarea id="instructions" rows="6" maxlength="2000" placeholder="Например: отвечай кратко и дружелюбно"></textarea><button type="submit">Сохранить настройки</button></form></article></section>
+<section class="page" id="logs" hidden><div class="heading"><div><p class="overline">ПАНЕЛЬ УПРАВЛЕНИЯ <span>/</span> ИСТОРИЯ</p><h1>Журнал сообщений</h1><p class="muted">Входящие сообщения и ответы бота.</p></div><button id="clear-log" class="secondary outline compact">Очистить журнал</button></div><article class="panel"><div id="log-list"></div></article></section>
+<section class="page" id="commands" hidden><p class="overline">ПАНЕЛЬ УПРАВЛЕНИЯ <span>/</span> КОМАНДЫ</p><h1>Команды</h1><p class="muted">Задайте сообщение-триггер и готовый ответ на него.</p><div class="command-grid"><article class="panel"><h2>Новая команда</h2><form id="command-form"><label>Команда или триггер<input name="trigger" maxlength="100" placeholder="Например: /привет" required></label><label>Ответ бота<textarea name="response" rows="4" maxlength="2000" placeholder="Текст ответа" required></textarea></label><button type="submit">Добавить команду</button></form><p class="fine">Команда срабатывает при полном совпадении сообщения, без учёта регистра.</p></article><article class="panel"><h2>Ваши команды</h2><div id="command-list"></div></article></div></section>
+</div></div>
+</main><footer class="container"><span>Мой проект бот · Личное пространство</span><button id="logout" class="link-button" hidden>Выйти</button></footer><script src="/app.js"></script>
+</body></html>

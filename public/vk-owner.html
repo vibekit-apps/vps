@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
-<title>Owner sign-in</title>
+<title>Вход владельца</title>
 <link rel="stylesheet" href="/styles.css">
 <style>body{padding:3rem 1.5rem;text-align:center}</style>
 </head>
@@ -12,7 +12,7 @@
 <!-- The platform sends the owner back to exactly this page with a one-time code in
      the hash. Keep it this small: clear the hash, post the code to this app's own
      server, go home. Nothing else runs here, because the code must reach nothing else. -->
-<p id="status">Signing you in…</p>
+<p id="status">Выполняется вход…</p>
 <script>
 (async () => {
   const status = document.getElementById('status');
@@ -25,14 +25,14 @@
       body: JSON.stringify({ code }),
     });
     if (r.ok) return location.replace('/');
-    status.textContent = (await r.json()).error || 'That did not work. Open the owner link again.';
+    status.textContent = (await r.json()).error || 'Не удалось войти. Откройте ссылку для входа ещё раз.';
   } catch {
-    status.textContent = 'That did not work. Check your connection and open the owner link again.';
+    status.textContent = 'Не удалось войти. Проверьте соединение и откройте ссылку для входа ещё раз.';
   }
   const back = document.createElement('p');
   const link = document.createElement('a');
   link.href = '/';
-  link.textContent = 'Back to the app';
+  link.textContent = 'Вернуться в приложение';
   back.append(link);
   document.body.append(back);
 })();

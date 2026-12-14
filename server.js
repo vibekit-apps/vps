@@ -8,10 +8,7 @@ const path = require('path');
 const owner = require('./lib/owner');
 const store = require('./lib/store');
 // blank-only: begin (mobile's server.js has none of this; check:tplserver strips it to compare the rest)
-const guard = require('./lib/guard');
-const inbox = require('./lib/inbox');
-const gallery = require('./lib/gallery');
-const PRIVATE = { 'Cache-Control': 'private, no-store', Vary: 'Cookie' };
+
 // blank-only: end
 
 const PORT = process.env.PORT || 3000;
@@ -53,7 +50,7 @@ const routes = {
     const started = owner.start(req);
     if (!started) {
       res.writeHead(400, { 'Content-Type': 'text/plain; charset=utf-8' });
-      return res.end('Owner sign-in works on this app\'s own VibeKit address (the one ending in .vibekit.page). Open the app there and try again.');
+      return res.end('Вход владельца работает только по адресу этого приложения. Откройте приложение по его основному адресу.');
     }
     res.writeHead(302, { Location: started.location, 'Set-Cookie': started.setCookie });
     res.end();
@@ -64,14 +61,14 @@ const routes = {
     sendFile(res, file, fs.readFileSync(file));
   },
   'POST /api/owner/redeem': async (req, res) => {
-    if (!owner.sameOrigin(req)) return json(res, { error: 'Open the owner link again' }, 403);
+    if (!owner.sameOrigin(req)) return json(res, { error: 'Откройте ссылку для входа ещё раз' }, 403);
     const { code } = await readBody(req);
     json(res, { ok: true }, 200, { 'Set-Cookie': await owner.redeem(req, code) });
   },
   'GET /api/owner/me': (req, res) => json(res, { owner: owner.isOwner(req), look: owner.isLook(req) }),
   'POST /api/owner/signout': ownerOnly((req, res) => json(res, { ok: true }, 200, { 'Set-Cookie': owner.signOut(req) })),
-  // blank-only: begin
-
+  ...require('./lib/bot').routes({ json, ownerOnly, store }),
+  /* The unused starter contact and gallery routes are disabled.
   // The contact / booking form on the starter page (lib/inbox.js). ANYONE may send
   // a message; only the owner may read or clear them, even in an app with no sign-in.
   // A flood is bounded (a few a visitor, 1000 in all, lib/guard.js), so keep both
@@ -100,7 +97,7 @@ const routes = {
   }),
 
   // An AI tool (a writer, a summarizer, a chat): the ready-made "ai" feature in features/ai/, turned on in features/flags.json.
-  // blank-only: end
+  */
 };
 
 /** Only the app's owner, as VibeKit confirmed them; anyone else gets a 403. */

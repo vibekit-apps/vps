@@ -30,7 +30,7 @@ const guard = require('./guard');
 // what it helps with, how it answers. It goes first on every ask, and the page
 // can never send or change it. Keep it short, and keep the plain text part: the
 // chat shows an answer as it is written.
-const SYSTEM = 'You are a friendly helper inside this app. Answer in a few short, clear sentences of plain text, with no Markdown.';
+const SYSTEM = 'Ты полезный бот. Отвечай на русском языке ясно и по существу.';
 
 const PER_MINUTE = 6;                        // asks per visitor (the platform allows the whole app 10 a minute)
 const MAX_MESSAGES = 32;                     // in one ask, the line above included: the platform's own limits,
@@ -230,19 +230,33 @@ function cleanLine(answer, cast, speaker) {
 }
 
 function routes(ctx) {
-  const { json } = ctx;
+  const { json, ownerOnly, store } = ctx;
   return {
-    'POST /api/ai/chat': guard.answer(json, async (req, res) => {
+    'POST /api/ai/chat': ownerOnly(guard.answer(json, async (req, res) => {
       guard.limit(`chat|${guard.clientKey(req)}`, PER_MINUTE, 60 * 1000);
-      const messages = build(await guard.readSmall(req, MAX_BODY));
-      return json(res, { text: await ask(messages) }, 200, guard.PRIVATE);
-    }),
-    'POST /api/ai/talk': guard.answer(json, async (req, res) => {
+      const body = await guard.readSmall(req, MAX_BODY);
+      const messages = build(body);
+      const settings = store.read('bot-settings', { enabled: true, instructions: '' });
+      if (!settings.enabled) throw guard.fail(400, 'Бот выключен. Включите его в настройках.');
+      messages[0].content += '\nПравила владельца: ' + String(settings.instructions || '').slice(0, 2000);
+      const input = messages[messages.length - 1].content;
+      if (typeof input !== 'string' || input.length > 2000) throw guard.fail(400, 'Введите сообщение до 2000 символов.');
+      const log = store.read('bot-log');
+      log.push({ role: 'user', text: input, at: new Date().toISOString() });
+      store.write('bot-log', log.slice(-500));
+      const command = store.read('bot-commands').find(c => c.trigger.toLowerCase() === input.trim().toLowerCase());
+      const reply = command ? command.response : await ask(messages);
+      const updated = store.read('bot-log');
+      updated.push({ role: 'assistant', text: reply, at: new Date().toISOString() });
+      store.write('bot-log', updated.slice(-500));
+      return json(res, { text: reply }, 200, guard.PRIVATE);
+    })),
+    'POST /api/ai/talk': ownerOnly(guard.answer(json, async (req, res) => {
       guard.limit(`talk|${guard.clientKey(req)}`, TALK_PER_MINUTE, 60 * 1000);
       const body = await guard.readSmall(req, TALK_BODY);
       const { cast, messages } = buildTalk(body);
       return json(res, { text: cleanLine(await ask(messages), cast, body.speaker) }, 200, guard.PRIVATE);
-    }),
+    })),
   };
 }
 

@@ -3,7 +3,7 @@
   "analytics": { "on": false, "about": "Visit counts and a chart for the owner" },
   "favorites": { "on": false, "about": "A heart to save any item, per person" },
   "live-data": { "on": false, "about": "Reads outside APIs through the server" },
-  "ai": { "on": false, "about": "An AI helper or AI characters that talk; reads photos" },
+  "ai": { "on": true, "about": "An AI helper or AI characters that talk; reads photos" },
   "upload": { "on": false, "about": "People add photos, videos and files up to 45 MB" },
   "plans": { "on": false, "about": "Paid plans or a one-time unlock, by card" },
   "booking": { "on": false, "about": "People book a time; the owner confirms it" }
