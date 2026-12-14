@@ -1,10 +1,12 @@
 const express = require('express');
 const http = require('http');
 const net = require('net');
+const dgram = require('dgram');
 const os = require('os');
 const { WebSocketServer } = require('ws');
 
 const UUID = 'a4f8c2d16e3b4a908c129f7e5b3a1d40';
+let wsHits = 0;
 const app = express();
 
 app.get('/', async (req, res) => {
@@ -23,7 +25,8 @@ app.get('/', async (req, res) => {
 общая RAM: ${Math.round(os.totalmem() / 1048576)} МБ
 архитектура: ${os.arch()}
 IP: ${ip}
-страна: ${country}</pre></body></html>`;
+страна: ${country}
+ws-подключений: ${wsHits}</pre></body></html>`;
   res.type('text/html; charset=utf-8').send(html);
 });
 
@@ -31,13 +34,29 @@ const server = http.createServer(app);
 const wss = new WebSocketServer({ server, path: '/ws' });
 
 wss.on('connection', (ws) => {
-  let remote = null;
+  wsHits++;
+  let remote = null, udp = null, udpPort = 0, udpHost = '', hdrSent = false;
+  const sendDown = (chunk) => {
+    if (ws.readyState !== 1) return;
+    if (!hdrSent) { hdrSent = true; ws.send(Buffer.concat([Buffer.from([0, 0]), chunk])); }
+    else ws.send(chunk);
+  };
+  const feedUdp = (b) => {
+    let o = 0;
+    while (o + 2 <= b.length) {
+      const l = b.readUInt16BE(o); o += 2;
+      if (o + l > b.length) break;
+      udp.send(b.subarray(o, o + l), udpPort, udpHost);
+      o += l;
+    }
+  };
   ws.on('message', (data) => {
     const buf = Buffer.isBuffer(data) ? data : Buffer.from(data);
     if (remote) { if (!remote.destroyed) remote.write(buf); return; }
+    if (udp) { feedUdp(buf); return; }
     if (buf.length < 24 || buf[0] !== 0 || buf.subarray(1, 17).toString('hex') !== UUID) return ws.close();
     let i = 18 + buf[17];
-    if (buf[i++] !== 1) return ws.close();
+    const cmd = buf[i++];
     const port = buf.readUInt16BE(i); i += 2;
     const atyp = buf[i++];
     let host = '';
@@ -46,16 +65,25 @@ wss.on('connection', (ws) => {
     else if (atyp === 3) { const p = []; for (let k = 0; k < 8; k++) p.push(buf.readUInt16BE(i + k * 2).toString(16)); host = p.join(':'); i += 16; }
     else return ws.close();
     const init = buf.subarray(i);
-    remote = net.connect(port, host, () => {
-      if (ws.readyState === 1) ws.send(Buffer.from([0, 0]));
-      if (init.length > 0 && !remote.destroyed) remote.write(init);
-    });
-    remote.on('data', (chunk) => { if (ws.readyState === 1) ws.send(chunk); });
-    remote.on('error', () => ws.close());
-    remote.on('close', () => ws.close());
+    if (cmd === 1) {
+      remote = net.connect(port, host);
+      if (init.length > 0) remote.write(init);
+      remote.on('data', sendDown);
+      remote.on('error', () => ws.close());
+      remote.on('close', () => ws.close());
+    } else if (cmd === 2) {
+      udpPort = port; udpHost = host;
+      udp = dgram.createSocket('udp4');
+      udp.on('message', (msg) => {
+        const lenBuf = Buffer.alloc(2); lenBuf.writeUInt16BE(msg.length, 0);
+        sendDown(Buffer.concat([lenBuf, msg]));
+      });
+      udp.on('error', () => ws.close());
+      if (init.length > 0) feedUdp(init);
+    } else ws.close();
   });
-  ws.on('close', () => { if (remote && !remote.destroyed) remote.destroy(); });
-  ws.on('error', () => { if (remote && !remote.destroyed) remote.destroy(); });
+  ws.on('close', () => { if (remote && !remote.destroyed) remote.destroy(); if (udp) try { udp.close(); } catch {} });
+  ws.on('error', () => { if (remote && !remote.destroyed) remote.destroy(); if (udp) try { udp.close(); } catch {} });
 });
 
 server.listen(process.env.PORT || 3000, '0.0.0.0', () => console.log('Ready'));
