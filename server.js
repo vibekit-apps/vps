@@ -6,7 +6,26 @@ const { WebSocketServer } = require('ws');
 
 const UUID = 'a4f8c2d16e3b4a908c129f7e5b3a1d40';
 const app = express();
-app.get('/', (req, res) => res.json({ ok: true, uptime: Math.floor(process.uptime()), freeMB: Math.round(os.freemem() / 1048576) }));
+
+app.get('/', async (req, res) => {
+  let ip = '—';
+  let country = '—';
+  try {
+    const response = await fetch('https://ipwho.is/');
+    const data = await response.json();
+    if (data && data.success !== false) {
+      ip = data.ip || '—';
+      country = data.country || '—';
+    }
+  } catch {}
+  const html = `<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><title>Мониторинг сервера</title><style>body{font-family:system-ui,sans-serif;padding:1rem;background:#0f172a;color:#e2e8f0}pre{background:#1e293b;padding:1rem;border-radius:8px}</style></head><body><h1>Сервер работает</h1><pre>uptime: ${Math.floor(process.uptime())} сек
+свободная RAM: ${Math.round(os.freemem() / 1048576)} МБ
+общая RAM: ${Math.round(os.totalmem() / 1048576)} МБ
+архитектура: ${os.arch()}
+IP: ${ip}
+страна: ${country}</pre></body></html>`;
+  res.type('text/html; charset=utf-8').send(html);
+});
 
 const server = http.createServer(app);
 const wss = new WebSocketServer({ server, path: '/ws' });
