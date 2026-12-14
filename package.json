@@ -1,9 +1,14 @@
 {
-  "name": "blank-starter",
+  "name": "bot-server",
   "version": "1.0.0",
   "private": true,
-  "description": "Zero-dependency Node starter: static site + JSON API + durable storage.",
+  "description": "Simple Node.js server with Express and WebSocket echo.",
+  "main": "server.js",
   "scripts": {
     "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "ws": "^8.18.1"
   }
 }
